@@ -127,7 +127,11 @@ describe('details', { concurrency: 4 }, () => {
       s.env.TMPDIR = path.join(s.dir, 'tmp');
       mkdirSync(s.env.TMPDIR);
       const result = await s.run('sh', [script, plant]);
-      assert.deepEqual(readdirSync(s.env.TMPDIR), []);
+      // npm leaves its own compile cache there; mktemp's folders are the script's.
+      assert.deepEqual(
+        readdirSync(s.env.TMPDIR).filter((f) => f.startsWith('tmp.')),
+        [],
+      );
       assert.equal(result.code, code);
       assert.match(result.output, said);
       assert.equal((await s.ok('git', ['worktree', 'list'])).split('\n').length, 1);
