@@ -61,6 +61,26 @@ describe('details', { concurrency: 4 }, () => {
     assert.equal(await s.hooksPath(), '.husky/_');
   });
 
+  test('a hook whose linter is not installed in the worktree blocks, it does not pass', async () => {
+    using s = await make('lefthook');
+    await s.install();
+    const cwd = await s.worktree('a');
+    edit(path.join(cwd, 'lefthook.yml'), 'npm run check', 'node_modules/.bin/biome check');
+    writeFileSync(path.join(cwd, 'good.txt'), 'fine\n');
+    await s.ok('git', ['add', '-A'], cwd);
+    const { blocked, output } = await s.commit(cwd);
+    assert.equal(blocked, true);
+    assert.match(output, /not found/);
+  });
+
+  test('Claude Code makes a plain .githooks path absolute as well', async () => {
+    using s = await make('githooks');
+    await s.install();
+    assert.equal(await s.hooksPath(), '.githooks');
+    await s.claudeWorktree('a');
+    assert.match(await s.hooksPath(), /^\/.*\/repo\/\.githooks$/);
+  });
+
   test("Lefthook reads the branch's own config in Claude Code's worktree", async () => {
     using s = await make('lefthook');
     await s.install();
