@@ -59,6 +59,9 @@ describe('details', { concurrency: 4 }, () => {
     assert.doesNotMatch((await s.badCommit(claude)).output, /FROM-BRANCH/);
     await s.install(claude);
     assert.equal(await s.hooksPath(), '.husky/_');
+    await s.ok('git', ['reset', '-q', '--hard'], claude);
+    edit(path.join(claude, '.husky/pre-commit'), 'npm run check', 'echo FROM-BRANCH; exit 1');
+    assert.match((await s.badCommit(claude)).output, /FROM-BRANCH/); // an install here brings it back
   });
 
   test('a hook whose linter is not installed in the worktree blocks, it does not pass', async () => {
