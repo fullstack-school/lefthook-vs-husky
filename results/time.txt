@@ -1,0 +1,23 @@
+# npm run time, three times on one GitHub ubuntu-24.04 runner (image 20261129.29.1), 1 Jan 2027
+# https://github.com/fullstack-school/lefthook-vs-husky/actions/runs/53193678117
+40 commits each, Node v24.22.3, AMD EPYC 9V45 96-Core Processor
+no hook                               5 ms  (p10 5, p90 6)  +0 ms
+plain .githooks, hook runs true       6 ms  (p10 6, p90 6)  +1 ms
+Husky, hook runs true                19 ms  (p10 18, p90 20)  +13 ms
+Lefthook, hook runs true             19 ms  (p10 18, p90 21)  +14 ms
+Husky + lint-staged, Biome          161 ms  (p10 154, p90 171)  +156 ms
+Lefthook, Biome                      60 ms  (p10 58, p90 62)  +54 ms
+40 commits each, Node v24.22.3, AMD EPYC 9V45 96-Core Processor
+no hook                               5 ms  (p10 5, p90 6)  +0 ms
+plain .githooks, hook runs true       6 ms  (p10 6, p90 6)  +1 ms
+Husky, hook runs true                18 ms  (p10 18, p90 20)  +13 ms
+Lefthook, hook runs true             19 ms  (p10 18, p90 21)  +14 ms
+Husky + lint-staged, Biome          157 ms  (p10 152, p90 163)  +152 ms
+Lefthook, Biome                      60 ms  (p10 56, p90 62)  +54 ms
+40 commits each, Node v24.22.3, AMD EPYC 9V45 96-Core Processor
+no hook                               5 ms  (p10 5, p90 8)  +0 ms
+plain .githooks, hook runs true       6 ms  (p10 6, p90 9)  +1 ms
+Husky, hook runs true                18 ms  (p10 18, p90 19)  +13 ms
+Lefthook, hook runs true             19 ms  (p10 18, p90 20)  +14 ms
+Husky + lint-staged, Biome          159 ms  (p10 154, p90 164)  +154 ms
+Lefthook, Biome                      59 ms  (p10 58, p90 61)  +53 ms

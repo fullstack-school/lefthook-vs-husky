@@ -66,7 +66,7 @@ sh try-hook.sh 'echo "const = ;" > src/broken.js'
 | `setups/` | The five projects, each with the same one-line check |
 | `src/places.ts` | The nine places, as the commands that lead to each |
 | `src/sandbox.ts` | A throwaway repo per run, with none of your git config in it |
-| `src/time.ts` | Commit times, one commit per setup per round |
+| `src/time.ts`, `results/time.txt` | Commit times, and the run the article quotes |
 | `src/agents.ts`, `runs/` | The Claude Code runs: commands and final messages |
 | `.github/workflows/same-check.yml` | The CI job that repeats the hook's command |
 
