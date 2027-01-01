@@ -17,9 +17,9 @@
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@types/node": "24.19.4",
-    "typescript": "7.0.2",
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
     "@anthropic-ai/claude-code": "2.1.358",
     "husky": "9.1.7",
     "lefthook": "2.3.3",
