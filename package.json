@@ -1,0 +1,29 @@
+{
+  "name": "lefthook-vs-husky",
+  "private": true,
+  "type": "module",
+  "description": "The same broken commit from nine places, with five ways to set up a pre-commit hook",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "places": "node src/run-places.ts",
+    "time": "node src/time.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "@anthropic-ai/claude-code": "2.1.358",
+    "husky": "9.1.7",
+    "lefthook": "2.3.3",
+    "lint-staged": "17.7.1",
+    "npm-12": "npm:npm@12.2.3"
+  }
+}

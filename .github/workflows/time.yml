@@ -1,0 +1,21 @@
+# The commit times the article quotes, on a GitHub runner.
+name: time
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [src/time.ts, .github/workflows/time.yml]
+jobs:
+  time:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run -s time
+      - run: npm run -s time
+      - run: npm run -s time

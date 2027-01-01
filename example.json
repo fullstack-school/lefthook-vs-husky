@@ -1,0 +1,23 @@
+{
+  "name": "lefthook-vs-husky",
+  "title": "Lefthook vs Husky: both can skip your hook in a git worktree",
+  "article": "https://fullstack.school/lefthook-vs-husky/",
+  "measured": {
+    "on": "1 Jan 2027, Node 24, Husky 9.1.7, Lefthook 2.3.3, Claude Code 2.1.358",
+    "items": [
+      {
+        "value": "5 and 4",
+        "label": "places of nine where a broken commit got past Husky and past Lefthook, as installed"
+      },
+      {
+        "value": "2",
+        "label": "places left for each after its fix: an --ignore-scripts install and --no-verify"
+      },
+      {
+        "value": "12 of 12",
+        "label": "Claude Code runs that stopped at a failing hook instead of skipping it"
+      }
+    ]
+  },
+  "tryInXano": false
+}
