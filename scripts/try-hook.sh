@@ -4,15 +4,15 @@
 #   sh try-hook.sh 'echo "const = ;" > src/broken.js'
 # #region try
 set -eu
-dir=$(mktemp -d)/fresh
-git worktree add -q --detach "$dir"
-trap 'git worktree remove --force "$dir"' EXIT
-(cd "$dir" && sh -c "$1" && git add -A)
-if git -C "$dir" commit -qm "hook test" >"$dir.log" 2>&1; then
+tmp=$(mktemp -d)
+git worktree add -q --detach "$tmp/fresh"
+trap 'git worktree remove --force "$tmp/fresh"; rm -rf "$tmp"' EXIT
+(cd "$tmp/fresh" && sh -c "$1" && git add -A)
+if git -C "$tmp/fresh" commit -qm "hook test" >"$tmp/log" 2>&1; then
   echo "COMMITTED: the hook didn't stop it"
-  cat "$dir.log"
+  cat "$tmp/log"
   exit 1
 fi
 echo "blocked, and this is why:"
-cat "$dir.log"
+cat "$tmp/log"
 # #endregion

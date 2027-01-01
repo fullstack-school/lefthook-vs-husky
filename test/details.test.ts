@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, test } from 'node:test';
 import { places } from '../src/places.ts';
@@ -124,7 +124,10 @@ describe('details', { concurrency: 4 }, () => {
     ] as const) {
       using s = await make(setup);
       await s.install();
+      s.env.TMPDIR = path.join(s.dir, 'tmp');
+      mkdirSync(s.env.TMPDIR);
       const result = await s.run('sh', [script, plant]);
+      assert.deepEqual(readdirSync(s.env.TMPDIR), []);
       assert.equal(result.code, code);
       assert.match(result.output, said);
       assert.equal((await s.ok('git', ['worktree', 'list'])).split('\n').length, 1);
